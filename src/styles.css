@@ -1,0 +1,249 @@
+:root {
+  --bg: #1d211b;
+  --panel: #262b23;
+  --line: #3a4234;
+  --ink: #e6ead9;
+  --muted: #9aa58c;
+  --acc: #b9a062;
+  --screen: #c4cbb0;
+  --deep: #46513b;
+  --mid: #68795b;
+  --aux: #a0ad8b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 50% -10%, #2a3126, var(--bg));
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 22px 16px 6px;
+}
+header h1 { margin: 0; font-size: 20px; letter-spacing: 2px; }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) 380px;
+  gap: 20px;
+  max-width: 1180px;
+  margin: 16px auto 40px;
+  padding: 0 20px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  main { grid-template-columns: 1fr; }
+}
+
+.devices { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- 设备外壳（真实外观图 + 绝对定位屏幕与按键） ---------- */
+.device-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.device-shell {
+  position: relative;
+  width: min(300px, 82vw);
+  aspect-ratio: 672 / 880;
+}
+.device-shell .shell {
+  width: 100%; height: 100%; display: block;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 16px 28px rgba(0,0,0,.45));
+}
+.device-shell .screen {
+  touch-action: none;   /* 屏幕手势不触发页面滚动 */
+  position: absolute;
+  left: 21.43%; top: 35.45%;
+  width: 56.99%; height: 43.52%;
+  image-rendering: pixelated;
+  background: var(--screen);
+  border-radius: 2px;
+  display: block;
+}
+.device-shell .key {
+  position: absolute;
+  width: 9.52%; aspect-ratio: 1;
+  min-width: 24px; min-height: 24px;  /* 窄屏也保证可点面积 */
+  top: 89.55%; transform: translate(-50%, -50%);
+  border: 0; padding: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+  transition: background .08s ease;
+}
+.device-shell .key:hover { background: rgba(70,81,59,.18); }
+/* 键帽丝印：细线符号，印在键面中央 */
+.device-shell .key svg {
+  width: 46%;
+  height: 46%;
+  display: block;
+  margin: 0 auto;
+  color: rgba(70, 81, 59, .62);
+  pointer-events: none;
+}
+.device-shell .key:hover svg { color: rgba(70, 81, 59, .85); }
+.device-shell .key:active svg, .device-shell .key.pressed svg { color: rgba(196, 203, 176, .95); }
+.device-shell .key:active,
+.device-shell .key.pressed { background: rgba(70,81,59,.34); }
+.device-shell .key-left { left: 30.36%; }
+.device-shell .key-enter { left: 49.40%; }
+.device-shell .key-right { left: 68.45%; }
+.device-label { font-size: 12px; color: var(--muted); }
+
+/* ---------- 侧栏面板 ---------- */
+.side { display: flex; flex-direction: column; gap: 14px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.panel-title { font-size: 12px; color: var(--acc); letter-spacing: 1px; margin-bottom: 10px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 12px; }
+.row label { width: 58px; color: var(--muted); }
+.row input[type="range"] { flex: 1; accent-color: var(--acc); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--aux); }
+.hint { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+button {
+  background: #313829;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--acc); }
+button.on, button.primary { background: var(--acc); color: #211c12; border-color: var(--acc); }
+
+/* 终端 */
+.term-screen {
+  background: #14180f; border-radius: 8px; padding: 12px;
+  border: 1px solid #2f3826;
+}
+.term-temple { font-size: 15px; letter-spacing: 2px; color: #d9c79a; }
+.term-intro { font-size: 11px; color: #8d9a7c; margin: 6px 0 10px; line-height: 1.5; }
+.term-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin: 6px 0; color: #9aa58c; }
+.term-row b { color: #e6ead9; }
+.term-temples { display: flex; gap: 6px; margin-top: 10px; }
+.log { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.6; min-height: 18px; }
+
+/* 小程序 */
+.phone-body { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.phone-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #1c2118; }
+.phone-tabs button { border: 0; border-radius: 0; font-size: 11px; padding: 8px 2px; background: transparent; color: var(--muted); }
+.phone-tabs button.on { background: var(--acc); color: #211c12; }
+.phone-screen { padding: 12px; min-height: 132px; background: #212619; font-size: 12px; }
+.banner { background: #3a2f1c; color: #d9c79a; padding: 6px 8px; border-radius: 6px; font-size: 11px; margin-bottom: 8px; }
+.kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #333b2b; }
+.kv span { color: var(--muted); }
+.empty { color: var(--muted); font-size: 11px; }
+.temple-row { padding: 6px 0; border-bottom: 1px dashed #333b2b; }
+.temple-name { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.temple-name b { color: var(--muted); font-weight: 500; }
+.stamp-strip { display: flex; gap: 4px; }
+.stamp-thumb { width: 28px; height: 28px; image-rendering: pixelated; }
+.stamp-slot { width: 28px; height: 28px; border: 1px dashed #3b443a; border-radius: 3px; }
+.sect { margin-top: 8px; font-size: 11px; color: var(--muted); }
+.stamp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 2px; }
+.stamp-grid figure { margin: 0; text-align: center; }
+.stamp-grid img { width: 40px; height: 40px; image-rendering: pixelated; }
+.stamp-grid figcaption { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.keys-help { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); line-height: 1.9; }
+kbd {
+  background: #333b2b; border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 4px; padding: 1px 5px; font-size: 11px; color: var(--ink);
+}
+
+/* 窄屏适配：设备等比缩小，画布保持 240 逻辑像素 */
+@media (max-width: 520px) {
+  header h1 { font-size: 17px; }
+  main { padding: 0 12px; gap: 14px; }
+  .device-shell { width: min(264px, 84vw); }
+  .devices { gap: 18px; }
+}
+
+/* ---------- 机身右侧：念珠计数器 ---------- */
+.counter {
+  position: absolute;
+  right: -1%;
+  top: 24%;
+  width: 10.5%;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #171b12 0%, #262d1e 50%, #171b12 100%);
+  border: 1px solid #3a4234;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.7), 0 3px 8px rgba(0,0,0,.4);
+  cursor: grab;
+  touch-action: none;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6% 0 4%;
+}
+.counter.turning { cursor: grabbing; }
+.counter:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.counter-window { position: relative; flex: 1; width: 100%; overflow: hidden; }
+.counter-string {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6%;
+  transition: transform .1s linear;
+}
+.counter-bead {
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6d745c 0%, #4a523f 60%, #333a2b 100%);
+  box-shadow: inset 0 -1px 2px rgba(0,0,0,.5);
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.counter-bead.passed {
+  background: radial-gradient(circle at 35% 30%, #e2cb90 0%, #b9a062 55%, #7c6739 100%);
+  box-shadow: 0 0 5px rgba(185,160,98,.45), inset 0 -1px 2px rgba(0,0,0,.35);
+}
+.counter-bead.next { box-shadow: 0 0 0 1px rgba(216,189,122,.7), inset 0 -1px 2px rgba(0,0,0,.4); }
+/* 中间的卡点：珠子被推过这条线才算数 */
+.counter-gate {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  top: 50%;
+  height: 1px;
+  background: rgba(216,189,122,.5);
+  box-shadow: 0 0 4px rgba(216,189,122,.35);
+  pointer-events: none;
+}
+.counter-num {
+  margin-top: 3%;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--acc);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .counter { width: 11.5%; right: -0.6%; }
+  .counter-num { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bead-wheel, .bead-wheel .bead-ring { transition: none; }
+}
+
+/* 实体控件位置预留（旋钮/珠串待定，D-17） */
+.control-slot {
+  position: absolute;
+  right: 2.5%;
+  top: 30%;
+  width: 11%;
+  height: 26%;
+  border: 1px dashed rgba(120, 126, 110, .45);
+  border-radius: 999px;
+  background: rgba(20, 24, 15, .18);
+  pointer-events: none;
+}

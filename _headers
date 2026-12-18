@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+
+/assets/audio/*
+  Content-Type: audio/mp4
+  Cache-Control: public, max-age=604800
+
+/assets/sprites/*
+  Cache-Control: public, max-age=2592000
+
+/assets/shell/*
+  Cache-Control: public, max-age=2592000
+
+/dist/src/*
+  Cache-Control: public, max-age=300
